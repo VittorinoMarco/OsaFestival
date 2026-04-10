@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OSA Festival – Operazione Street Art | Urban Art Festival Diamante Calabria</title>
+  <meta name="description" content="OSA – Operazione Street Art è un festival di arte urbana nato a Diamante (Calabria) nel 2017. Murales, street art e arte urbana aumentata con il progetto MAUA. Prodotto da Associazione Culturale HazArt.">
+  <meta name="keywords" content="OSA Festival, Operazione Street Art, street art Calabria, murales Diamante, festival arte urbana, MAUA museo aumentato, HazArt, Attorrep, Antonino Perrotta, arte urbana Italia">
+  <meta name="author" content="OSA Festival – HazArt Cultural Association">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://osafestival.it/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="OSA Festival – Urban Art Born in Diamante">
+  <meta property="og:description" content="An itinerant project of art, identity and visual memory. Street art festival from Diamante, Calabria.">
+  <meta property="og:url" content="https://osafestival.it/">
+  <meta property="og:site_name" content="OSA Festival">
+  <meta property="og:locale" content="it_IT">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OSA Festival – Operazione Street Art">
+  <meta name="twitter:description" content="Festival di arte urbana nato a Diamante (Calabria). Murales, identità e memoria visiva.">
+  <meta name="twitter:site" content="@osaoperazionestreetart">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Festival",
+    "name": "OSA – Operazione Street Art Festival",
+    "alternateName": "OSA Festival",
+    "description": "Festival itinerante di arte urbana fondato a Diamante (CS) nel 2017 da Antonino Perrotta. Prodotto dall'Associazione Culturale HazArt.",
+    "url": "https://osafestival.it",
+    "foundingDate": "2017",
+    "location": {
+      "@type": "Place",
+      "name": "Diamante",
+      "addressLocality": "Diamante",
+      "addressRegion": "Cosenza",
+      "addressCountry": "IT"
+    },
+    "organizer": {
+      "@type": "Organization",
+      "name": "Associazione Culturale HazArt",
+      "sameAs": [
+        "https://www.instagram.com/osaoperazionestreetart/",
+        "https://it.linkedin.com/company/osafestival"
+      ]
+    },
+    "founder": {
+      "@type": "Person",
+      "name": "Antonino Perrotta",
+      "alternateName": "Attorrep"
+    }
+  }
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Dancing+Script:wght@700&family=Barlow+Condensed:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-primary: #0a0a0a;
+      --bg-secondary: #111111;
+      --bg-elevated: #151515;
+      --text-primary: #F5F0E8;
+      --accent-yellow: #F2C94C;
+      --accent-red: #E63946;
+      --stroke: #1a1a1a;
+      --font-display: "Bebas Neue", Impact, sans-serif;
+      --font-script: "Dancing Script", cursive;
+      --font-body: "Barlow Condensed", system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 1.125rem;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    body::after {
+      position: fixed;
+      content: "";
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+      opacity: 0.035;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-yellow);
+      outline-offset: 3px;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 10001;
+      padding: 0.75rem 1rem;
+      background: var(--accent-yellow);
+      color: var(--bg-primary);
+      font-weight: 600;
+    }
+    .skip-link:focus { left: 0; }
+
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.35s ease, backdrop-filter 0.35s ease;
+    }
+    .site-header.is-scrolled {
+      background: rgba(10, 10, 10, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--stroke);
+    }
+
+    .logo {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+    .logo__mark {
+      font-family: var(--font-display);
+      font-size: 28px;
+      letter-spacing: 0.2em;
+      line-height: 1;
+    }
+    .logo__sub {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      opacity: 0.85;
+    }
+
+    .nav-desktop {
+      display: none;
+      gap: 1.75rem;
+      align-items: center;
+    }
+    .nav-desktop a {
+      font-size: 0.95rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      position: relative;
+      padding: 0.25rem 0;
+    }
+    .nav-desktop a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent-yellow);
+      transition: width 0.3s ease;
+    }
+    .nav-desktop a:hover::after,
+    .nav-desktop a:focus-visible::after { width: 100%; }
+
+    .nav-toggle {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+      color: var(--text-primary);
+    }
+    .nav-toggle span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: currentColor;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    .site-header.is-menu-open .nav-toggle span:nth-child(1) {
+      transform: translateY(8px) rotate(45deg);
+    }
+    .site-header.is-menu-open .nav-toggle span:nth-child(2) { opacity: 0; }
+    .site-header.is-menu-open .nav-toggle span:nth-child(3) {
+      transform: translateY(-8px) rotate(-45deg);
+    }
+
+    .nav-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+      z-index: 998;
+    }
+    .site-header.is-menu-open ~ .nav-overlay,
+    body:has(.site-header.is-menu-open) .nav-overlay {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .nav-mobile {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(100%, 380px);
+      height: 100vh;
+      background: var(--bg-secondary);
+      border-left: 1px solid var(--stroke);
+      padding: 5rem 2rem 2rem;
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .site-header.is-menu-open .nav-mobile {
+      transform: translateX(0);
+    }
+    .nav-mobile a {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--stroke);
+      padding-bottom: 0.75rem;
+    }
+
+    @media (min-width: 1024px) {
+      .nav-desktop { display: flex; }
+      .nav-toggle { display: none; }
+      .nav-mobile { display: none; }
+    }
+
+    .hero {
+      min-height: 100vh;
+      min-height: 100dvh;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6rem 1.5rem 4rem;
+      overflow: hidden;
+      background: var(--bg-primary);
+    }
+    .hero__bg-shape {
+      position: absolute;
+      border: 1px solid rgba(242, 201, 76, 0.12);
+      animation: heroRotate 48s linear infinite;
+    }
+    .hero__bg-shape--1 {
+      width: 60vmin;
+      height: 60vmin;
+      top: 10%;
+      right: -10%;
+      transform: rotate(-12deg);
+    }
+    .hero__bg-shape--2 {
+      width: 40vmin;
+      height: 40vmin;
+      bottom: 20%;
+      left: -5%;
+      animation-duration: 64s;
+      animation-direction: reverse;
+      opacity: 0.5;
+    }
+    @keyframes heroRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero__bg-shape { animation: none; }
+    }
+
+    .hero__content {
+      position: relative;
+      z-index: 2;
+      max-width: 90vw;
+    }
+    .hero__title {
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 20vw, 14rem);
+      line-height: 0.9;
+      margin: 0;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+    .hero__bar {
+      width: 120px;
+      height: 4px;
+      background: var(--accent-red);
+      margin: 1rem 0 1.25rem;
+    }
+    .hero__tagline {
+      font-family: var(--font-script);
+      font-weight: 700;
+      font-style: italic;
+      font-size: clamp(1.35rem, 4vw, 2.25rem);
+      margin: 0;
+      max-width: 28ch;
+    }
+
+    .hero__drops {
+      position: absolute;
+      bottom: 2rem;
+      right: 1.5rem;
+      width: 100px;
+      height: 100px;
+      z-index: 2;
+    }
+    .hero__drop {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.65;
+      animation: dropPulse 4s ease-in-out infinite;
+    }
+    .hero__drop:nth-child(1) {
+      width: 48px; height: 48px;
+      background: var(--accent-red);
+      bottom: 0; right: 0;
+    }
+    .hero__drop:nth-child(2) {
+      width: 36px; height: 36px;
+      background: var(--accent-yellow);
+      bottom: 24px; right: 32px;
+      animation-delay: 0.5s;
+    }
+    .hero__drop:nth-child(3) {
+      width: 28px; height: 28px;
+      background: var(--text-primary);
+      bottom: 48px; right: 8px;
+      animation-delay: 1s;
+    }
+    @keyframes dropPulse {
+      0%, 100% { transform: scale(1); opacity: 0.65; }
+      50% { transform: scale(1.08); opacity: 0.9; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero__drop { animation: none; }
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      opacity: 0.7;
+      z-index: 2;
+    }
+    .scroll-hint__arrow {
+      width: 24px;
+      height: 24px;
+      border-right: 2px solid var(--accent-yellow);
+      border-bottom: 2px solid var(--accent-yellow);
+      transform: rotate(45deg);
+      animation: scrollBounce 2s ease-in-out infinite;
+    }
+    @keyframes scrollBounce {
+      0%, 100% { transform: rotate(45deg) translate(0, 0); }
+      50% { transform: rotate(45deg) translate(4px, 4px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-hint__arrow { animation: none; }
+    }
+
+    .section {
+      padding: 5rem 1.5rem;
+      position: relative;
+    }
+    .section--alt { background: var(--bg-secondary); }
+    .section--maua { background: var(--bg-elevated); }
+
+    .section-head {
+      margin-bottom: 3rem;
+    }
+    .section-head__title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      letter-spacing: 0.06em;
+      margin: 0 0 0.5rem;
+      text-transform: uppercase;
+    }
+    .section-head__script {
+      font-family: var(--font-script);
+      font-weight: 700;
+      font-style: italic;
+      font-size: clamp(1.25rem, 3vw, 1.75rem);
+      color: var(--accent-yellow);
+      margin: 0;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+    .about-grid {
+      display: grid;
+      gap: 3rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    @media (min-width: 1024px) {
+      .about-grid {
+        grid-template-columns: 1.2fr 0.8fr;
+        align-items: start;
+      }
+    }
+
+    .about-lede {
+      font-size: 1.2rem;
+      line-height: 1.65;
+    }
+    .about-lede strong { font-weight: 600; color: var(--accent-yellow); }
+
+    .stats {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .stat {
+      border-left: 3px solid var(--accent-red);
+      padding-left: 1.25rem;
+      transform: rotate(-0.5deg);
+    }
+    .stat__num {
+      font-family: var(--font-display);
+      font-size: 3.5rem;
+      line-height: 1;
+      color: var(--accent-yellow);
+      letter-spacing: 0.05em;
+    }
+    .stat__label {
+      font-size: 1rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    .rule-yellow {
+      height: 2px;
+      background: var(--accent-yellow);
+      width: 100%;
+      margin: 3rem 0 0;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    #globe-section {
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: 0;
+      background: #050508;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .globe-intro {
+      padding: 4rem 1.5rem 1rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      z-index: 2;
+      flex-shrink: 0;
+    }
+    .globe-wrap {
+      position: relative;
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: min(70vh, 800px);
+    }
+    #globe-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+    }
+    #globe-canvas:active { cursor: grabbing; }
+
+    .globe-tooltip {
+      position: fixed;
+      z-index: 50;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      max-width: 200px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--stroke);
+      padding: 0.75rem;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+      transform: translate(12px, 12px);
+    }
+    .globe-tooltip.is-visible { opacity: 1; }
+    .globe-tooltip__img {
+      width: 150px;
+      height: 150px;
+      margin-bottom: 0.5rem;
+      border: 1px solid var(--stroke);
+      object-fit: cover;
+      display: block;
+      background: var(--bg-primary);
+    }
+    .globe-tooltip__title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      letter-spacing: 0.08em;
+      margin: 0 0 0.25rem;
+    }
+    .globe-tooltip__cta {
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      color: var(--accent-yellow);
+    }
+
+    .globe-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 2000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    .globe-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mural-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(100%, 480px);
+      height: 100vh;
+      height: 100dvh;
+      background: var(--bg-primary);
+      border-left: 1px solid var(--stroke);
+      z-index: 2001;
+      overflow-y: auto;
+      box-shadow: -20px 0 60px rgba(0,0,0,0.4);
+    }
+    .mural-drawer__inner {
+      padding: 2rem 1.75rem 3rem;
+      position: relative;
+    }
+    .mural-drawer__close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: none;
+      border: 1px solid var(--stroke);
+      color: var(--text-primary);
+      width: 44px;
+      height: 44px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      line-height: 1;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .mural-drawer__close:hover,
+    .mural-drawer__close:focus-visible {
+      border-color: var(--accent-yellow);
+      color: var(--accent-yellow);
+    }
+    .mural-drawer__city {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 6vw, 3rem);
+      letter-spacing: 0.06em;
+      margin: 0 0 0.25rem;
+      padding-right: 3rem;
+    }
+    .mural-drawer__country {
+      font-size: 0.95rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.7;
+      margin-bottom: 1rem;
+    }
+    .mural-drawer__title {
+      font-family: var(--font-script);
+      font-weight: 700;
+      font-style: italic;
+      font-size: 1.5rem;
+      color: var(--accent-yellow);
+      margin: 0 0 1rem;
+    }
+    .mural-drawer__hero {
+      height: 400px;
+      width: 100%;
+      border: 1px solid var(--stroke);
+      margin-bottom: 1.25rem;
+      overflow: hidden;
+      padding: 0;
+    }
+    .mural-drawer__hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: var(--bg-secondary);
+    }
+    .mural-drawer__meta {
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      opacity: 0.85;
+    }
+    .mural-drawer__desc {
+      margin-bottom: 1.5rem;
+      line-height: 1.65;
+    }
+    .mural-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+    .mural-tags span {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px solid var(--stroke);
+      padding: 0.35rem 0.65rem;
+    }
+    .btn-back {
+      display: inline-block;
+      font-family: var(--font-display);
+      letter-spacing: 0.12em;
+      padding: 0.85rem 1.5rem;
+      border: 2px solid var(--accent-yellow);
+      color: var(--accent-yellow);
+      background: transparent;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background 0.25s, color 0.25s;
+    }
+    .btn-back:hover,
+    .btn-back:focus-visible {
+      background: var(--accent-yellow);
+      color: var(--bg-primary);
+    }
+
+    .festival-values {
+      display: grid;
+      gap: 2rem;
+      max-width: 1100px;
+      margin: 0 auto 4rem;
+    }
+    @media (min-width: 768px) {
+      .festival-values { grid-template-columns: repeat(3, 1fr); }
+    }
+    .value-card {
+      border: 1px solid var(--stroke);
+      padding: 2rem 1.5rem;
+      background: var(--bg-primary);
+      transform: rotate(1deg);
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .value-card:nth-child(2) { transform: rotate(-0.8deg); }
+    .value-card:nth-child(3) { transform: rotate(0.5deg); }
+    .value-card:hover {
+      border-color: var(--accent-yellow);
+    }
+    .value-card__icon {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 1rem;
+      color: var(--accent-red);
+    }
+    .value-card__title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      letter-spacing: 0.08em;
+      margin: 0 0 0.75rem;
+    }
+
+    .timeline {
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+    }
+    @media (min-width: 768px) {
+      .timeline {
+        border-left: 2px solid var(--accent-yellow);
+        padding-left: 2rem;
+      }
+    }
+    .timeline-scroll {
+      display: flex;
+      gap: 1.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+    @media (min-width: 768px) {
+      .timeline-scroll {
+        display: block;
+        overflow: visible;
+      }
+    }
+    .timeline-item {
+      flex: 0 0 85%;
+      scroll-snap-align: start;
+      margin-bottom: 1.75rem;
+      padding-left: 0;
+    }
+    @media (min-width: 768px) {
+      .timeline-item {
+        flex: none;
+        position: relative;
+      }
+      .timeline-item::before {
+        content: "";
+        position: absolute;
+        left: -2rem;
+        top: 0.35rem;
+        width: 12px;
+        height: 12px;
+        background: var(--accent-red);
+        margin-left: -7px;
+        border: 2px solid var(--bg-secondary);
+      }
+    }
+    .timeline-item__year {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      color: var(--accent-yellow);
+      letter-spacing: 0.06em;
+      margin-right: 0.5rem;
+    }
+    .timeline-item__text {
+      display: inline;
+      font-weight: 400;
+    }
+
+    .maua-grid-bg {
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .maua-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem 2.5rem;
+      margin: 2rem 0;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      letter-spacing: 0.06em;
+      color: var(--accent-yellow);
+    }
+    .maua-partners {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.85;
+      margin: 2rem 0;
+    }
+    .maua-partners span::after { content: " ·"; }
+    .maua-partners span:last-child::after { content: ""; }
+
+    .btn-maua {
+      display: inline-block;
+      font-family: var(--font-display);
+      letter-spacing: 0.15em;
+      padding: 1rem 1.75rem;
+      border: 2px solid var(--text-primary);
+      color: var(--accent-yellow);
+      margin-top: 0.5rem;
+      transition: background 0.25s, color 0.25s, border-color 0.25s;
+    }
+    .btn-maua:hover,
+    .btn-maua:focus-visible {
+      background: var(--accent-yellow);
+      color: var(--bg-primary);
+      border-color: var(--accent-yellow);
+    }
+
+    .artists-grid {
+      display: grid;
+      gap: 1rem;
+      max-width: 1000px;
+      margin: 0 auto;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 768px) {
+      .artists-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1024px) {
+      .artists-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .artist-card {
+      border: 1px solid var(--stroke);
+      padding: 1.25rem 1.5rem;
+      transition: background 0.25s ease, border-left-width 0.25s ease, padding-left 0.25s ease;
+      border-left: 0 solid var(--accent-red);
+    }
+    .artist-card:hover,
+    .artist-card:focus-within {
+      background: #1a1a1a;
+      border-left-width: 4px;
+      padding-left: calc(1.5rem - 3px);
+    }
+    .artist-card__name {
+      font-family: var(--font-display);
+      font-size: 24px;
+      letter-spacing: 0.06em;
+      margin: 0 0 0.35rem;
+    }
+    .artist-card__tag {
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.75;
+    }
+
+    .press-grid {
+      display: grid;
+      gap: 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    @media (min-width: 768px) {
+      .press-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .press-card {
+      border: 1px solid var(--stroke);
+      border-left: 4px solid var(--accent-red);
+      padding: 1.75rem;
+      background: var(--bg-primary);
+      transform: rotate(-0.5deg);
+    }
+    .press-card:nth-child(even) { transform: rotate(0.8deg); }
+    .press-card__quote {
+      font-style: italic;
+      font-weight: 300;
+      margin: 0 0 1rem;
+      line-height: 1.6;
+    }
+    .press-card__source {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-yellow);
+    }
+
+    .contact-grid {
+      display: grid;
+      gap: 3rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    @media (min-width: 768px) {
+      .contact-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .contact-socials {
+      list-style: none;
+      padding: 0;
+      margin: 1.5rem 0 0;
+    }
+    .contact-socials li { margin-bottom: 0.75rem; }
+    .contact-socials a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: color 0.2s;
+    }
+    .contact-socials a:hover,
+    .contact-socials a:focus-visible {
+      color: var(--accent-yellow);
+    }
+
+    .form-group { margin-bottom: 1.25rem; }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--stroke);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 1rem;
+    }
+    .form-group textarea { min-height: 140px; resize: vertical; }
+    .form-submit {
+      font-family: var(--font-display);
+      letter-spacing: 0.15em;
+      padding: 0.9rem 2rem;
+      background: var(--accent-red);
+      border: none;
+      color: var(--text-primary);
+      cursor: pointer;
+      font-size: 1rem;
+      transition: filter 0.2s;
+    }
+    .form-submit:hover,
+    .form-submit:focus-visible {
+      filter: brightness(1.1);
+    }
+    .form-feedback {
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      color: var(--accent-yellow);
+      display: none;
+    }
+    .form-feedback.is-visible { display: block; }
+
+    .site-footer {
+      background: #000;
+      padding: 3rem 1.5rem;
+      position: relative;
+    }
+    .site-footer::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='fn'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23fn)' opacity='0.5'/%3E%3C/svg%3E");
+      opacity: 0.04;
+      pointer-events: none;
+    }
+    .footer-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      gap: 2rem;
+      text-align: center;
+    }
+    @media (min-width: 768px) {
+      .footer-inner {
+        grid-template-columns: 1fr 1fr 1fr;
+        text-align: left;
+        align-items: start;
+      }
+    }
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      justify-content: center;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    @media (min-width: 768px) {
+      .footer-nav { justify-content: center; }
+    }
+    .footer-copy {
+      font-size: 0.8rem;
+      opacity: 0.75;
+      line-height: 1.5;
+    }
+
+    .noscript-globe {
+      padding: 2rem 1.5rem;
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--stroke);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Vai al contenuto</a>
+
+  <header class="site-header" id="site-header">
+    <a class="logo" href="#hero" aria-label="OSA Festival home">
+      <span class="logo__mark">OSA</span>
+      <span class="logo__sub">– Operazione Street Art</span>
+    </a>
+    <nav class="nav-desktop" aria-label="Principale">
+      <a href="#about">About</a>
+      <a href="#festival">Festival</a>
+      <a href="#maua">MAUA</a>
+      <a href="#globe-section">Murales</a>
+      <a href="#contatti">Contatti</a>
+    </nav>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-mobile" aria-label="Apri menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav-mobile" id="nav-mobile" aria-label="Mobile">
+      <a href="#about">About</a>
+      <a href="#festival">Festival</a>
+      <a href="#maua">MAUA</a>
+      <a href="#globe-section">Murales</a>
+      <a href="#artisti">Artisti</a>
+      <a href="#stampa">Stampa</a>
+      <a href="#contatti">Contatti</a>
+    </nav>
+  </header>
+  <div class="nav-overlay" id="nav-overlay" hidden></div>
+
+  <main id="main">
+    <section class="hero" id="hero" aria-label="Introduzione">
+      <div class="hero__bg-shape hero__bg-shape--1" aria-hidden="true"></div>
+      <div class="hero__bg-shape hero__bg-shape--2" aria-hidden="true"></div>
+      <div class="hero__content">
+        <h1 class="hero__title">OSA</h1>
+        <div class="hero__bar" aria-hidden="true"></div>
+        <p class="hero__tagline">Urban art festival born in Diamante</p>
+      </div>
+      <div class="hero__drops" aria-hidden="true">
+        <span class="hero__drop"></span>
+        <span class="hero__drop"></span>
+        <span class="hero__drop"></span>
+      </div>
+      <div class="scroll-hint">
+        <span>Scroll</span>
+        <span class="scroll-hint__arrow" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="about">
+      <div class="section-head reveal">
+        <h2 class="section-head__title">Chi siamo</h2>
+        <p class="section-head__script">Un festival nato dalla strada</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-lede reveal">
+          <p><strong>OSA – Operazione Street Art</strong> nasce nel <strong>2017 a Diamante</strong> (Cosenza, Calabria), fondata da <strong>Antonino Perrotta</strong> (Attorrep) e prodotta dall’<strong>Associazione Culturale HazArt</strong>. La missione è aprire un dialogo tra arte e architettura, ridando voce ai luoghi attraverso la street art intessuta nel tessuto urbano.</p>
+          <p>Il festival continua la tradizione murale avviata nel <strong>1981 da Nani Razetti</strong> («Il paese dei nasi all’insù»). Oggi Diamante conta <strong>oltre 400 murales</strong>: un museo a cielo aperto tra vicoli e lungomare.</p>
+        </div>
+        <div class="stats reveal">
+          <div class="stat">
+            <div class="stat__num"><span id="stat-murals">0</span>+</div>
+            <div class="stat__label">Murales</div>
+          </div>
+          <div class="stat">
+            <div class="stat__num"><span id="stat-cities">0</span>+</div>
+            <div class="stat__label">Città</div>
+          </div>
+          <div class="stat">
+            <div class="stat__num">2017</div>
+            <div class="stat__label">Dal 2017</div>
+          </div>
+        </div>
+      </div>
+      <div class="rule-yellow reveal" aria-hidden="true"></div>
+    </section>
+
+    <section class="section" id="globe-section" aria-labelledby="globe-heading">
+      <div class="globe-intro">
+        <h2 class="section-head__title reveal" id="globe-heading">Murales nel mondo</h2>
+        <p class="section-head__script reveal">Ogni muro racconta una storia</p>
+      </div>
+      <div class="globe-wrap">
+        <canvas id="globe-canvas" aria-label="Globo interattivo con sedi dei murales OSA"></canvas>
+      </div>
+      <noscript>
+        <div class="noscript-globe">
+          <p><strong>Luoghi dei murales (senza JavaScript):</strong></p>
+          <ul>
+            <li>Minneapolis, USA</li>
+            <li>Yerevan, Armenia</li>
+            <li>Diamante I (CS), Italia</li>
+            <li>Diamante II (CS), Italia</li>
+          </ul>
+        </div>
+      </noscript>
+    </section>
+
+    <div class="globe-tooltip" id="globe-tooltip" role="tooltip" aria-hidden="true">
+      <img class="globe-tooltip__img" id="tooltip-img" src="" alt="" width="150" height="150" loading="lazy" decoding="async">
+      <p class="globe-tooltip__title" id="tooltip-title"></p>
+      <span class="globe-tooltip__cta">Scopri →</span>
+    </div>
+    <div class="globe-backdrop" id="globe-backdrop"></div>
+    <aside class="mural-drawer" id="mural-drawer" aria-hidden="true" aria-labelledby="drawer-city">
+      <div class="mural-drawer__inner">
+        <button type="button" class="mural-drawer__close" id="drawer-close" aria-label="Chiudi pannello">&times;</button>
+        <p class="mural-drawer__city" id="drawer-city"></p>
+        <p class="mural-drawer__country" id="drawer-country"></p>
+        <p class="mural-drawer__title" id="drawer-mural-title"></p>
+        <div class="mural-drawer__hero" id="drawer-hero">
+          <img class="mural-drawer__hero-img" id="drawer-hero-img" src="" alt="" width="800" height="600" loading="lazy" decoding="async">
+        </div>
+        <p class="mural-drawer__meta" id="drawer-meta"></p>
+        <p class="mural-drawer__desc" id="drawer-desc"></p>
+        <div class="mural-tags" id="drawer-tags"></div>
+        <button type="button" class="btn-back" id="drawer-back">Torna al globo</button>
+      </div>
+    </aside>
+
+    <section class="section" id="festival">
+      <div class="section-head reveal">
+        <h2 class="section-head__title">Il festival</h2>
+        <p class="section-head__script">Arte, identità e memoria visiva</p>
+      </div>
+      <div class="festival-values">
+        <article class="value-card reveal">
+          <svg class="value-card__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+            <path d="M8 40 L24 8 L40 40 Z" stroke-linejoin="miter"/>
+            <path d="M16 28 L32 28"/>
+          </svg>
+          <h3 class="value-card__title">Arte site-specific</h3>
+          <p>Ogni intervento nasce dal luogo e dialoga con la comunità, senza copie né formule.</p>
+        </article>
+        <article class="value-card reveal">
+          <svg class="value-card__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+            <circle cx="24" cy="20" r="10"/>
+            <path d="M12 38 Q24 30 36 38"/>
+          </svg>
+          <h3 class="value-card__title">Impegno sociale</h3>
+          <p>Temi come migrazione, diritti delle donne, bullismo, guerra e pace attraversano i muri.</p>
+        </article>
+        <article class="value-card reveal">
+          <svg class="value-card__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+            <rect x="8" y="10" width="32" height="28"/>
+            <path d="M8 18 L40 18"/>
+          </svg>
+          <h3 class="value-card__title">Memoria urbana</h3>
+          <p>Trasformare superfici anonime in pagine di storia collettiva e identità visiva.</p>
+        </article>
+      </div>
+      <div class="timeline reveal">
+        <div class="timeline-scroll" id="timeline-inner">
+          <div class="timeline-item"><span class="timeline-item__year">2017</span> <span class="timeline-item__text">Prima edizione OSA – Diamante</span></div>
+          <div class="timeline-item"><span class="timeline-item__year">2018</span> <span class="timeline-item__text">OSA18 – seconda edizione – Diamante</span></div>
+          <div class="timeline-item"><span class="timeline-item__year">2019+</span> <span class="timeline-item__text">OSA Around – progetto itinerante – Basilicata</span></div>
+          <div class="timeline-item"><span class="timeline-item__year">2021</span> <span class="timeline-item__text">Diamante Murales 40 – con Gulìa Urbana</span></div>
+          <div class="timeline-item"><span class="timeline-item__year">2024</span> <span class="timeline-item__text">OSA Festival – Savoia di Lucania</span></div>
+          <div class="timeline-item"><span class="timeline-item__year">2025</span> <span class="timeline-item__text">MAUA Diamante + FAC Festival</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--maua maua-grid-bg" id="maua">
+      <div class="section-head reveal">
+        <h2 class="section-head__title">MAUA</h2>
+        <p class="section-head__script">Museo di Arte Urbana Aumentata</p>
+      </div>
+      <div class="reveal" style="max-width: 800px;">
+        <p>OSA Festival co-promuove <strong>MAUA | Diamante</strong>: un progetto che trasforma murales storici in opere ibride di realtà aumentata, fruibili tramite l’app <strong>Bepart</strong> puntando il telefono verso i muri.</p>
+        <div class="maua-stats">
+          <span>100+ Murales digitali</span>
+          <span>Prima in Calabria</span>
+          <span>App: Bepart</span>
+        </div>
+        <div class="maua-partners">
+          <span>Bepart</span>
+          <span>Gulìa Urbana</span>
+          <span>Comune di Diamante</span>
+          <span>Comune di Cosenza</span>
+          <span>Ministero della Cultura</span>
+          <span>EU NextGenerationEU</span>
+        </div>
+        <a class="btn-maua" href="https://mauamuseum.com/maua-diamante/" target="_blank" rel="noopener noreferrer">Scopri MAUA</a>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="artisti">
+      <div class="section-head reveal">
+        <h2 class="section-head__title">Artisti</h2>
+        <p class="section-head__script">I pennelli del cambiamento</p>
+      </div>
+      <div class="artists-grid">
+        <div class="artist-card reveal"><div class="artist-card__name">Solo</div><span class="artist-card__tag">Italia</span></div>
+        <div class="artist-card reveal"><div class="artist-card__name">Diamond</div><span class="artist-card__tag">Italia</span></div>
+        <div class="artist-card reveal"><div class="artist-card__name">Ozon</div><span class="artist-card__tag">Italia</span></div>
+        <div class="artist-card reveal"><div class="artist-card__name">Riccardo Buonafede</div><span class="artist-card__tag">Italia</span></div>
+        <div class="artist-card reveal"><div class="artist-card__name">Stefania Marchetto</div><span class="artist-card__tag">Italia</span></div>
+        <div class="artist-card reveal"><div class="artist-card__name">Alessandro Rizzotti</div><span class="artist-card__tag">Italia</span></div>
+        <div class="artist-card reveal"><div class="artist-card__name">Antonino Perrotta (Attorrep)</div><span class="artist-card__tag">Italia</span></div>
+        <div class="artist-card reveal"><div class="artist-card__name">Sfhir</div><span class="artist-card__tag">Internazionale</span></div>
+        <div class="artist-card reveal"><div class="artist-card__name">Man O'Matic</div><span class="artist-card__tag">Internazionale</span></div>
+        <div class="artist-card reveal"><div class="artist-card__name">TMX</div><span class="artist-card__tag">Internazionale</span></div>
+        <div class="artist-card reveal"><div class="artist-card__name">Toni Espinar</div><span class="artist-card__tag">Internazionale</span></div>
+        <div class="artist-card reveal"><div class="artist-card__name">Ele Man</div><span class="artist-card__tag">Spagna</span></div>
+        <div class="artist-card reveal"><div class="artist-card__name">Aches</div><span class="artist-card__tag">Irlanda</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="stampa">
+      <div class="section-head reveal">
+        <h2 class="section-head__title">Stampa</h2>
+        <p class="section-head__script">Quello che dicono di noi</p>
+      </div>
+      <div class="press-grid">
+        <blockquote class="press-card reveal">
+          <p class="press-card__quote">«Un festival che unisce rigore curatoriale e radici territoriali: Diamante come laboratorio aperto sull’arte pubblica.»</p>
+          <cite class="press-card__source">Artribune</cite>
+        </blockquote>
+        <blockquote class="press-card reveal">
+          <p class="press-card__quote">«Tra murales storici e nuove visioni, OSA dimostra come la street art possa essere strumento di memoria e inclusione.»</p>
+          <cite class="press-card__source">Art-Vibes</cite>
+        </blockquote>
+        <blockquote class="press-card reveal">
+          <p class="press-card__quote">«Una Calabria che guarda al mondo attraverso i muri: il percorso OSA è un ponte tra comunità locali e linguaggi globali.»</p>
+          <cite class="press-card__source">Meraviglie di Calabria</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="contatti">
+      <div class="section-head reveal">
+        <h2 class="section-head__title">Contatti</h2>
+        <p class="section-head__script">Scrivici</p>
+      </div>
+      <div class="contact-grid">
+        <div class="reveal">
+          <p><strong>OSA – Operazione Street Art</strong><br>Prodotto da Associazione Culturale HazArt</p>
+          <p>Hashtag <strong>#OSAFestival</strong> · Site-specific journeys worldwide</p>
+          <ul class="contact-socials">
+            <li><a href="https://www.instagram.com/osaoperazionestreetart/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">◎</span> Instagram @osaoperazionestreetart</a></li>
+            <li><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">f</span> Facebook — OSA Festival</a></li>
+            <li><a href="https://www.threads.net/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">@</span> Threads @osaoperazionestreetart</a></li>
+            <li><a href="https://it.linkedin.com/company/osafestival" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">in</span> LinkedIn — OSA Festival</a></li>
+            <li><a href="https://www.eventbrite.com/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▸</span> Eventbrite — eventi OSA</a></li>
+          </ul>
+        </div>
+        <form class="reveal" id="contact-form" novalidate>
+          <div class="form-group">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" name="nome" required autocomplete="name" aria-required="true">
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required autocomplete="email" aria-required="true">
+          </div>
+          <div class="form-group">
+            <label for="messaggio">Messaggio</label>
+            <textarea id="messaggio" name="messaggio" required aria-required="true"></textarea>
+          </div>
+          <button type="submit" class="form-submit">Invia</button>
+          <p class="form-feedback" id="form-feedback" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>OSA – Operazione Street Art</strong>
+        <p style="margin:0.5rem 0 0;font-size:0.9rem;opacity:0.85;">Urban art festival born in Diamante (IT)</p>
+        <p style="margin:0.35rem 0 0;font-size:0.8rem;opacity:0.65;max-width:32ch;">An itinerant project of art, identity and visual memory</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="#about">About</a>
+        <a href="#festival">Festival</a>
+        <a href="#maua">MAUA</a>
+        <a href="#globe-section">Murales</a>
+        <a href="#artisti">Artisti</a>
+        <a href="#stampa">Stampa</a>
+        <a href="#contatti">Contatti</a>
+      </nav>
+      <p class="footer-copy">© 2025 Associazione Culturale HazArt – Tutti i diritti riservati</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script>
+(function () {
+  "use strict";
+
+  const murals = [
+    {
+      id: "minneapolis",
+      city: "Minneapolis",
+      country: "USA",
+      lat: 44.9778,
+      lng: -93.2650,
+      title: "Roots & Routes",
+      year: 2023,
+      artist: "Attorrep ft. local collective",
+      description: "Un grande murale che esplora le radici dell'identità afroamericana e le rotte della migrazione verso nord. Colori caldi su cemento grigio, corpi in movimento verso la luce.",
+      previewUrl: "https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&w=800&h=600&q=80"
+    },
+    {
+      id: "yerevan",
+      city: "Yerevan",
+      country: "Armenia",
+      lat: 40.1792,
+      lng: 44.4991,
+      title: "Memoria di Pietra",
+      year: 2022,
+      artist: "Attorrep",
+      description: "Dipinto su un muro antico del centro storico di Yerevan, il murale celebra la resilienza del popolo armeno attraverso figure femminili avvolte in colori saturi e simboli geometrici tradizionali.",
+      previewUrl: "https://images.unsplash.com/photo-1549887534-1541e69e4960?auto=format&fit=crop&w=800&h=600&q=80"
+    },
+    {
+      id: "diamante1",
+      city: "Diamante",
+      country: "Italia",
+      lat: 39.6816,
+      lng: 15.8240,
+      title: "Il Mare che Unisce",
+      year: 2021,
+      artist: "Solo & Diamond",
+      description: "Sul lungomare di Diamante, questo murale trasforma un muro grigio in un portale sul Mediterraneo. Figure di migranti e pescatori condividono lo stesso mare in una composizione potente e poetica.",
+      previewUrl: "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=800&h=600&q=80"
+    },
+    {
+      id: "diamante2",
+      city: "Diamante",
+      country: "Italia",
+      lat: 39.6820,
+      lng: 15.8252,
+      title: "Nasi all'Insù",
+      year: 2019,
+      artist: "Ozon & Aches",
+      description: "Omaggio alla tradizione muralistica inaugurata nel 1981. Un murale stratificato che dialoga con i vecchi murales del borgo, mescolando stili e generazioni in un abbraccio cromatico tra giallo e nero.",
+      previewUrl: "https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=800&h=600&q=80"
+    }
+  ];
+
+  function latLngToVector3(lat, lng, radius) {
+    const phi = (90 - lat) * (Math.PI / 180);
+    const theta = (lng + 180) * (Math.PI / 180);
+    return new THREE.Vector3(
+      -radius * Math.sin(phi) * Math.cos(theta),
+      radius * Math.cos(phi),
+      radius * Math.sin(phi) * Math.sin(theta)
+    );
+  }
+
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ——— Nav ——— */
+  const header = document.getElementById("site-header");
+  const navToggle = document.getElementById("nav-toggle");
+  const navMobile = document.getElementById("nav-mobile");
+  const navOverlay = document.getElementById("nav-overlay");
+
+  function closeMenu() {
+    header.classList.remove("is-menu-open");
+    if (navToggle) {
+      navToggle.setAttribute("aria-expanded", "false");
+    }
+    document.body.style.overflow = "";
+  }
+
+  function openMenu() {
+    header.classList.add("is-menu-open");
+    if (navToggle) navToggle.setAttribute("aria-expanded", "true");
+    document.body.style.overflow = "hidden";
+  }
+
+  if (navToggle && navMobile) {
+    navToggle.addEventListener("click", function () {
+      if (header.classList.contains("is-menu-open")) closeMenu();
+      else openMenu();
+    });
+    navMobile.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", closeMenu);
+    });
+  }
+  if (navOverlay) {
+    navOverlay.removeAttribute("hidden");
+    navOverlay.addEventListener("click", closeMenu);
+  }
+
+  window.addEventListener("scroll", function () {
+    if (window.scrollY > 40) header.classList.add("is-scrolled");
+    else header.classList.remove("is-scrolled");
+  }, { passive: true });
+
+  window.addEventListener("resize", function () {
+    if (window.innerWidth >= 1024) closeMenu();
+  });
+
+  /* ——— Reveal ——— */
+  var revealEls = document.querySelectorAll(".reveal");
+  if (!prefersReduced && "IntersectionObserver" in window) {
+    var revObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add("is-visible");
+          revObs.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    revealEls.forEach(function (el) { revObs.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add("is-visible"); });
+  }
+
+  /* ——— ScrollTrigger + stats ——— */
+  if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+    gsap.registerPlugin(ScrollTrigger);
+
+    var statMurals = document.getElementById("stat-murals");
+    var statCities = document.getElementById("stat-cities");
+    if (statMurals && statCities && !prefersReduced) {
+      var st = { m: 0, c: 0 };
+      ScrollTrigger.create({
+        trigger: "#about",
+        start: "top 70%",
+        once: true,
+        onEnter: function () {
+          gsap.to(st, {
+            m: 400,
+            c: 8,
+            duration: 2.2,
+            ease: "power2.out",
+            onUpdate: function () {
+              statMurals.textContent = Math.round(st.m);
+              statCities.textContent = Math.round(st.c);
+            }
+          });
+        }
+      });
+    } else if (statMurals && statCities) {
+      statMurals.textContent = "400";
+      statCities.textContent = "8";
+    }
+
+    var tlItems = document.querySelectorAll(".timeline-item");
+    if (tlItems.length && !prefersReduced) {
+      gsap.from(tlItems, {
+        opacity: 0,
+        x: -20,
+        duration: 0.5,
+        stagger: 0.12,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: "#timeline-inner",
+          start: "top 80%",
+          toggleActions: "play none none none"
+        }
+      });
+    }
+  } else {
+    var sm = document.getElementById("stat-murals");
+    var sc = document.getElementById("stat-cities");
+    if (sm) sm.textContent = "400";
+    if (sc) sc.textContent = "8";
+  }
+
+  /* ——— Contact form ——— */
+  var contactForm = document.getElementById("contact-form");
+  var formFeedback = document.getElementById("form-feedback");
+  if (contactForm && formFeedback) {
+    contactForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var nome = document.getElementById("nome");
+      var email = document.getElementById("email");
+      var messaggio = document.getElementById("messaggio");
+      if (!nome.value.trim() || !email.value.trim() || !messaggio.value.trim()) {
+        formFeedback.textContent = "Compila tutti i campi.";
+        formFeedback.classList.add("is-visible");
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+        formFeedback.textContent = "Inserisci un indirizzo email valido.";
+        formFeedback.classList.add("is-visible");
+        return;
+      }
+      formFeedback.textContent = "Grazie! Il messaggio è stato registrato (demo senza server). Ti risponderemo presto.";
+      formFeedback.classList.add("is-visible");
+      contactForm.reset();
+    });
+  }
+
+  /* ——— Three.js Globe ——— */
+  var canvas = document.getElementById("globe-canvas");
+  if (canvas && typeof THREE !== "undefined") {
+
+  var section = document.getElementById("globe-section");
+  var wrap = canvas.parentElement;
+  var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  if (THREE.sRGBEncoding !== undefined) {
+    renderer.outputEncoding = THREE.sRGBEncoding;
+  }
+  if (THREE.ACESFilmicToneMapping !== undefined) {
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+  }
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+  camera.position.set(0, 0, 5);
+
+  var ambient = new THREE.AmbientLight(0xffffff, 0.35);
+  scene.add(ambient);
+  var dir = new THREE.DirectionalLight(0xffffff, 0.85);
+  dir.position.set(-4, 6, 5);
+  scene.add(dir);
+
+  var globeGroup = new THREE.Group();
+  scene.add(globeGroup);
+
+  var radius = 2;
+  var sphereGeo = new THREE.SphereGeometry(radius, 64, 64);
+  /* Materiale Terra: texture diffuse + normal (esempi ufficiali three.js via CDN) */
+  var EARTH_MAP = "https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg";
+  var EARTH_NORMAL = "https://threejs.org/examples/textures/planets/earth_normal_2048.jpg";
+  var sphereMat = new THREE.MeshStandardMaterial({
+    color: 0xffffff,
+    roughness: 0.62,
+    metalness: 0.08
+  });
+  var earth = new THREE.Mesh(sphereGeo, sphereMat);
+  globeGroup.add(earth);
+
+  var texLoader = new THREE.TextureLoader();
+  texLoader.setCrossOrigin("anonymous");
+  var maxAniso = 4;
+  if (renderer.capabilities && typeof renderer.capabilities.getMaxAnisotropy === "function") {
+    maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  }
+  texLoader.load(
+    EARTH_MAP,
+    function (tex) {
+      if (THREE.sRGBEncoding !== undefined) tex.encoding = THREE.sRGBEncoding;
+      tex.anisotropy = maxAniso;
+      sphereMat.map = tex;
+      sphereMat.needsUpdate = true;
+    },
+    undefined,
+    function () {
+      sphereMat.color.setHex(0x0d1b2a);
+      sphereMat.needsUpdate = true;
+    }
+  );
+  texLoader.load(
+    EARTH_NORMAL,
+    function (tex) {
+      sphereMat.normalMap = tex;
+      sphereMat.normalScale = new THREE.Vector2(0.45, 0.45);
+      sphereMat.needsUpdate = true;
+    },
+    undefined,
+    function () {}
+  );
+
+  var markerMeshes = [];
+  var markerData = [];
+  var markerMat = new THREE.MeshStandardMaterial({
+    color: 0xf2c94c,
+    emissive: 0x332200,
+    roughness: 0.4
+  });
+  var ringGeo = new THREE.RingGeometry(0.055, 0.09, 32);
+  var ringMat = new THREE.MeshBasicMaterial({
+    color: 0xf2c94c,
+    transparent: true,
+    opacity: 0.45,
+    side: THREE.DoubleSide
+  });
+
+  murals.forEach(function (m, i) {
+    var pos = latLngToVector3(m.lat, m.lng, radius);
+    var g = new THREE.SphereGeometry(0.04, 8, 8);
+    var mesh = new THREE.Mesh(g, markerMat.clone());
+    mesh.position.copy(pos);
+    mesh.userData.muralId = m.id;
+    mesh.userData.index = i;
+    globeGroup.add(mesh);
+    markerMeshes.push(mesh);
+
+    var ring = new THREE.Mesh(ringGeo, ringMat.clone());
+    ring.position.copy(pos.clone().normalize().multiplyScalar(radius + 0.02));
+    ring.userData.followMarker = mesh;
+    globeGroup.add(ring);
+    markerData.push({ mesh: mesh, ring: ring, mural: m });
+  });
+
+  function orientRings() {
+    markerData.forEach(function (md) {
+      var n = md.mesh.position.clone().normalize();
+      md.ring.position.copy(n.clone().multiplyScalar(radius + 0.02));
+      md.ring.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), n);
+    });
+  }
+  orientRings();
+
+  var raycaster = new THREE.Raycaster();
+  var mouse = new THREE.Vector2();
+  var autoRotateSpeed = prefersReduced ? 0 : 0.0012;
+  var isDragging = false;
+  var prevX = 0, prevY = 0;
+  var hoveredMarker = null;
+  var selectedId = null;
+  var cameraRest = new THREE.Vector3(0, 0, 5);
+  var camAnim = null;
+
+  var tooltip = document.getElementById("globe-tooltip");
+  var tooltipImg = document.getElementById("tooltip-img");
+  var tooltipTitle = document.getElementById("tooltip-title");
+  var backdrop = document.getElementById("globe-backdrop");
+  var drawer = document.getElementById("mural-drawer");
+  var drawerClose = document.getElementById("drawer-close");
+  var drawerBack = document.getElementById("drawer-back");
+
+  function resizeRenderer() {
+    var w = wrap.clientWidth || window.innerWidth;
+    var introEl = document.querySelector(".globe-intro");
+    var introH = introEl ? introEl.offsetHeight : 200;
+    var h = 320;
+    if (section) {
+      h = Math.max(section.getBoundingClientRect().height - introH, 320);
+    } else {
+      h = Math.max(window.innerHeight * 0.55, 320);
+    }
+    wrap.style.height = h + "px";
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h, false);
+  }
+  resizeRenderer();
+  window.addEventListener("resize", resizeRenderer);
+
+  if (typeof gsap !== "undefined" && drawer) {
+    gsap.set(drawer, { x: "100%" });
+  }
+
+  function getMuralById(id) {
+    for (var i = 0; i < murals.length; i++) {
+      if (murals[i].id === id) return murals[i];
+    }
+    return null;
+  }
+
+  function updateTooltipPosition(clientX, clientY) {
+    if (!tooltip) return;
+    tooltip.style.left = Math.min(clientX + 16, window.innerWidth - 220) + "px";
+    tooltip.style.top = Math.min(clientY + 16, window.innerHeight - 220) + "px";
+  }
+
+  function setTooltip(mural, clientX, clientY) {
+    if (!tooltip || !tooltipImg || !tooltipTitle || !mural) return;
+    if (mural.previewUrl) {
+      tooltipImg.src = mural.previewUrl;
+      tooltipImg.alt = "Anteprima murale " + mural.city;
+    }
+    tooltipTitle.textContent = mural.city;
+    tooltip.classList.add("is-visible");
+    tooltip.setAttribute("aria-hidden", "false");
+    updateTooltipPosition(clientX, clientY);
+  }
+
+  function hideTooltip() {
+    if (!tooltip) return;
+    tooltip.classList.remove("is-visible");
+    tooltip.setAttribute("aria-hidden", "true");
+  }
+
+  function fillDrawer(m) {
+    document.getElementById("drawer-city").textContent = m.city;
+    document.getElementById("drawer-country").textContent = m.country;
+    document.getElementById("drawer-mural-title").textContent = m.title;
+    var heroImg = document.getElementById("drawer-hero-img");
+    if (heroImg && m.previewUrl) {
+      heroImg.src = m.previewUrl;
+      heroImg.alt = "Murale «" + m.title + "» — " + m.city;
+    }
+    document.getElementById("drawer-meta").textContent = m.year + " · " + m.artist;
+    document.getElementById("drawer-desc").textContent = m.description;
+    var tags = document.getElementById("drawer-tags");
+    tags.innerHTML = "";
+    ["Street Art", String(m.year), "OSA Festival"].forEach(function (t) {
+      var s = document.createElement("span");
+      s.textContent = "[" + t + "]";
+      tags.appendChild(s);
+    });
+    drawer.setAttribute("aria-hidden", "false");
+    drawer.dataset.openMural = m.id;
+  }
+
+  function openDrawer(m) {
+    fillDrawer(m);
+    backdrop.classList.add("is-open");
+    if (typeof gsap !== "undefined") {
+      gsap.to(drawer, { x: "0%", duration: 0.55, ease: "power3.out" });
+    } else {
+      drawer.style.transform = "translateX(0)";
+    }
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeDrawer() {
+    if (typeof gsap !== "undefined") {
+      gsap.to(drawer, {
+        x: "100%",
+        duration: 0.45,
+        ease: "power3.in",
+        onComplete: function () {
+          backdrop.classList.remove("is-open");
+          drawer.setAttribute("aria-hidden", "true");
+          document.body.style.overflow = "";
+          selectedId = null;
+          resumeGlobe();
+        }
+      });
+    } else {
+      drawer.style.transform = "translateX(100%)";
+      backdrop.classList.remove("is-open");
+      drawer.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      selectedId = null;
+      resumeGlobe();
+    }
+  }
+
+  function resumeGlobe() {
+    autoRotateSpeed = prefersReduced ? 0 : 0.0012;
+    if (typeof gsap !== "undefined" && camera) {
+      gsap.to(camera.position, {
+        x: cameraRest.x,
+        y: cameraRest.y,
+        z: cameraRest.z,
+        duration: 1.2,
+        ease: "power2.inOut"
+      });
+    } else {
+      camera.position.copy(cameraRest);
+    }
+  }
+
+  function zoomToMural(m, onComplete) {
+    var target = latLngToVector3(m.lat, m.lng, radius);
+    var dir = target.clone().normalize();
+    var endPos = dir.multiplyScalar(3.1);
+    autoRotateSpeed = 0;
+    if (typeof gsap !== "undefined") {
+      gsap.to(camera.position, {
+        x: endPos.x,
+        y: endPos.y,
+        z: endPos.z,
+        duration: 1.4,
+        ease: "power2.inOut",
+        onComplete: onComplete
+      });
+    } else {
+      camera.position.copy(endPos);
+      if (onComplete) onComplete();
+    }
+  }
+
+  function onMarkerPick(mural) {
+    selectedId = mural.id;
+    zoomToMural(mural, function () {
+      openDrawer(mural);
+    });
+  }
+
+  canvas.addEventListener("mousemove", function (e) {
+    if (isDragging) {
+      hideTooltip();
+      return;
+    }
+    var rect = canvas.getBoundingClientRect();
+    mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+    raycaster.setFromCamera(mouse, camera);
+    var hits = raycaster.intersectObjects(markerMeshes, false);
+    if (hits.length > 0) {
+      var id = hits[0].object.userData.muralId;
+      var mural = getMuralById(id);
+      hoveredMarker = hits[0].object;
+      canvas.style.cursor = "pointer";
+      setTooltip(mural, e.clientX, e.clientY);
+    } else {
+      hoveredMarker = null;
+      canvas.style.cursor = "grab";
+      hideTooltip();
+    }
+  });
+
+  var dragStartX = 0, dragStartY = 0, hasDragged = false;
+  var lastTouchPickTime = 0;
+  canvas.addEventListener("mousedown", function (e) {
+    isDragging = true;
+    hasDragged = false;
+    dragStartX = prevX = e.clientX;
+    dragStartY = prevY = e.clientY;
+  });
+  window.addEventListener("mouseup", function () { isDragging = false; });
+
+  window.addEventListener("mousemove", function (e) {
+    if (!isDragging) return;
+    var dx = e.clientX - prevX;
+    var dy = e.clientY - prevY;
+    prevX = e.clientX;
+    prevY = e.clientY;
+    if (Math.abs(e.clientX - dragStartX) + Math.abs(e.clientY - dragStartY) > 6) hasDragged = true;
+    globeGroup.rotation.y += dx * 0.005;
+    globeGroup.rotation.x += dy * 0.005;
+    globeGroup.rotation.x = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, globeGroup.rotation.x));
+  });
+
+  canvas.addEventListener("touchstart", function (e) {
+    if (e.touches.length === 1) {
+      isDragging = true;
+      hasDragged = false;
+      dragStartX = prevX = e.touches[0].clientX;
+      dragStartY = prevY = e.touches[0].clientY;
+    }
+  }, { passive: true });
+  canvas.addEventListener("touchmove", function (e) {
+    if (!isDragging || e.touches.length !== 1) return;
+    var t = e.touches[0];
+    var dx = t.clientX - prevX;
+    var dy = t.clientY - prevY;
+    prevX = t.clientX;
+    prevY = t.clientY;
+    if (Math.abs(t.clientX - dragStartX) + Math.abs(t.clientY - dragStartY) > 6) hasDragged = true;
+    globeGroup.rotation.y += dx * 0.005;
+    globeGroup.rotation.x += dy * 0.005;
+    globeGroup.rotation.x = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, globeGroup.rotation.x));
+  }, { passive: true });
+  canvas.addEventListener("touchend", function (e) {
+    isDragging = false;
+    if (!hasDragged && e.changedTouches.length === 1) {
+      var t = e.changedTouches[0];
+      var rect = canvas.getBoundingClientRect();
+      mouse.x = ((t.clientX - rect.left) / rect.width) * 2 - 1;
+      mouse.y = -((t.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(mouse, camera);
+      var hits = raycaster.intersectObjects(markerMeshes, false);
+      if (hits.length > 0) {
+        var mural = getMuralById(hits[0].object.userData.muralId);
+        if (mural) {
+          lastTouchPickTime = Date.now();
+          onMarkerPick(mural);
+        }
+      }
+    }
+  });
+
+  canvas.addEventListener("click", function (e) {
+    if (hasDragged) return;
+    if (Date.now() - lastTouchPickTime < 450) return;
+    var rect = canvas.getBoundingClientRect();
+    mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+    raycaster.setFromCamera(mouse, camera);
+    var hits = raycaster.intersectObjects(markerMeshes, false);
+    if (hits.length > 0) {
+      var mural = getMuralById(hits[0].object.userData.muralId);
+      if (mural) onMarkerPick(mural);
+    }
+  });
+
+  if (drawerClose) drawerClose.addEventListener("click", closeDrawer);
+  if (drawerBack) drawerBack.addEventListener("click", closeDrawer);
+  if (backdrop) backdrop.addEventListener("click", closeDrawer);
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && backdrop && backdrop.classList.contains("is-open")) {
+      closeDrawer();
+    }
+  });
+
+  var pulseT = 0;
+  function animate() {
+    requestAnimationFrame(animate);
+    if (!prefersReduced) {
+      globeGroup.rotation.y += autoRotateSpeed;
+    }
+    pulseT += 0.05;
+    markerData.forEach(function (md, idx) {
+      var s = 1 + Math.sin(pulseT + idx) * 0.12;
+      md.ring.scale.set(s, s, s);
+    });
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  } /* end Three.js globe */
+})();
+  </script>
+</body>
+</html>
