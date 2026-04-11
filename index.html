@@ -58,13 +58,14 @@
 
   <style>
     :root {
-      --bg-primary: #0a0a0a;
-      --bg-secondary: #111111;
-      --bg-elevated: #151515;
-      --text-primary: #F5F0E8;
-      --accent-yellow: #F2C94C;
-      --accent-red: #E63946;
-      --stroke: #1a1a1a;
+      --bg-primary: #ffffff;
+      --bg-secondary: #f6f6f6;
+      --bg-elevated: #fafafa;
+      --text-primary: #0a0a0a;
+      --text-muted: #444444;
+      --accent-yellow: #d4a012;
+      --accent-red: #c41e3a;
+      --stroke: #e8e8e8;
       --font-display: "Bebas Neue", Impact, sans-serif;
       --font-script: "Dancing Script", cursive;
       --font-body: "Barlow Condensed", system-ui, sans-serif;
@@ -81,9 +82,9 @@
       background: var(--bg-primary);
       color: var(--text-primary);
       font-family: var(--font-body);
-      font-weight: 300;
+      font-weight: 400;
       font-size: 1.125rem;
-      line-height: 1.55;
+      line-height: 1.6;
       overflow-x: hidden;
     }
 
@@ -92,13 +93,102 @@
       content: "";
       inset: 0;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
-      opacity: 0.035;
+      opacity: 0.04;
       pointer-events: none;
       z-index: 9999;
     }
 
+    .floating-orbs {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .floating-orbs__shape {
+      position: absolute;
+      will-change: transform;
+    }
+    .floating-orbs__shape--blob {
+      top: 8%;
+      left: 4%;
+      width: clamp(120px, 28vmin, 320px);
+      height: clamp(120px, 28vmin, 320px);
+      border-radius: 42% 58% 62% 38% / 48% 42% 58% 52%;
+      background: radial-gradient(ellipse at 35% 35%, rgba(212, 160, 18, 0.22), rgba(196, 30, 58, 0.08) 55%, transparent 75%);
+      opacity: 0.85;
+      animation: orbFloatA 28s ease-in-out infinite;
+    }
+    .floating-orbs__shape--blob:nth-child(2) {
+      width: clamp(90px, 22vmin, 240px);
+      height: clamp(90px, 22vmin, 240px);
+      border-radius: 58% 42% 38% 62% / 52% 48% 42% 58%;
+      background: radial-gradient(circle at 60% 40%, rgba(196, 30, 58, 0.18), transparent 65%);
+      top: 55%;
+      left: 8%;
+      animation: orbFloatB 34s ease-in-out infinite reverse;
+    }
+    .floating-orbs__shape--blob:nth-child(3) {
+      width: clamp(70px, 16vmin, 180px);
+      height: clamp(70px, 16vmin, 180px);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 160, 18, 0.2) 0%, transparent 70%);
+      top: 12%;
+      right: 12%;
+      animation: orbFloatC 24s ease-in-out infinite;
+    }
+    .floating-orbs__shape--ring {
+      width: clamp(100px, 20vmin, 220px);
+      height: clamp(100px, 20vmin, 220px);
+      border: 3px solid rgba(196, 30, 58, 0.14);
+      border-radius: 50%;
+      bottom: 18%;
+      right: 6%;
+      animation: orbFloatB 30s ease-in-out infinite;
+    }
+    .floating-orbs__shape--donut {
+      width: clamp(80px, 14vmin, 160px);
+      height: clamp(80px, 14vmin, 160px);
+      border-radius: 50%;
+      background: conic-gradient(from 120deg, rgba(212, 160, 18, 0.2), transparent 40%, rgba(196, 30, 58, 0.12), transparent 80%);
+      top: 38%;
+      right: 22%;
+      animation: orbFloatA 26s ease-in-out infinite reverse;
+    }
+    .floating-orbs__shape--sm {
+      width: clamp(48px, 10vmin, 100px);
+      height: clamp(48px, 10vmin, 100px);
+      border-radius: 63% 37% 50% 50% / 45% 55% 45% 55%;
+      background: rgba(212, 160, 18, 0.18);
+      bottom: 35%;
+      left: 18%;
+      animation: orbFloatC 20s ease-in-out infinite;
+    }
+    @keyframes orbFloatA {
+      0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      33% { transform: translate(3vw, -2vh) rotate(8deg) scale(1.04); }
+      66% { transform: translate(-2vw, 3vh) rotate(-6deg) scale(0.97); }
+    }
+    @keyframes orbFloatB {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      50% { transform: translate(-4vw, 4vh) rotate(120deg); }
+    }
+    @keyframes orbFloatC {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      40% { transform: translate(2vw, 5vh) rotate(25deg); }
+      80% { transform: translate(-3vw, -2vh) rotate(-15deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .floating-orbs__shape { animation: none !important; }
+    }
+
+    #main {
+      position: relative;
+      z-index: 1;
+    }
+
     :focus-visible {
-      outline: 2px solid var(--accent-yellow);
+      outline: 2px solid var(--accent-red);
       outline-offset: 3px;
     }
 
@@ -111,7 +201,7 @@
       z-index: 10001;
       padding: 0.75rem 1rem;
       background: var(--accent-yellow);
-      color: var(--bg-primary);
+      color: var(--text-primary);
       font-weight: 600;
     }
     .skip-link:focus { left: 0; }
@@ -129,10 +219,11 @@
       transition: background 0.35s ease, backdrop-filter 0.35s ease;
     }
     .site-header.is-scrolled {
-      background: rgba(10, 10, 10, 0.88);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--stroke);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
     }
 
     .logo {
@@ -172,8 +263,8 @@
       left: 0;
       bottom: 0;
       width: 0;
-      height: 1px;
-      background: var(--accent-yellow);
+      height: 2px;
+      background: var(--accent-red);
       transition: width 0.3s ease;
     }
     .nav-desktop a:hover::after,
@@ -207,7 +298,7 @@
     .nav-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.6);
+      background: rgba(0,0,0,0.25);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.35s ease;
@@ -225,7 +316,7 @@
       right: 0;
       width: min(100%, 380px);
       height: 100vh;
-      background: var(--bg-secondary);
+      background: var(--bg-primary);
       border-left: 1px solid var(--stroke);
       padding: 5rem 2rem 2rem;
       transform: translateX(100%);
@@ -266,28 +357,40 @@
     }
     .hero__bg-shape {
       position: absolute;
-      border: 1px solid rgba(242, 201, 76, 0.12);
-      animation: heroRotate 48s linear infinite;
+      pointer-events: none;
     }
     .hero__bg-shape--1 {
-      width: 60vmin;
-      height: 60vmin;
-      top: 10%;
-      right: -10%;
-      transform: rotate(-12deg);
+      width: 55vmin;
+      height: 55vmin;
+      top: 8%;
+      right: -8%;
+      border-radius: 47% 53% 61% 39% / 42% 58% 48% 52%;
+      background: radial-gradient(ellipse at 40% 40%, rgba(212, 160, 18, 0.22), rgba(196, 30, 58, 0.06) 60%, transparent 72%);
+      animation: heroBlobDrift 36s ease-in-out infinite;
     }
     .hero__bg-shape--2 {
-      width: 40vmin;
-      height: 40vmin;
-      bottom: 20%;
-      left: -5%;
-      animation-duration: 64s;
-      animation-direction: reverse;
-      opacity: 0.5;
+      width: 38vmin;
+      height: 38vmin;
+      bottom: 15%;
+      left: -6%;
+      border-radius: 58% 42% 38% 62%;
+      background: radial-gradient(circle at 55% 45%, rgba(196, 30, 58, 0.12), transparent 68%);
+      animation: heroBlobDrift 44s ease-in-out infinite reverse;
+      opacity: 0.9;
     }
-    @keyframes heroRotate {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
+    .hero__bg-shape--3 {
+      width: 22vmin;
+      height: 22vmin;
+      bottom: 28%;
+      right: 18%;
+      border-radius: 50%;
+      border: 3px solid rgba(212, 160, 18, 0.22);
+      animation: heroBlobDrift 28s ease-in-out infinite;
+    }
+    @keyframes heroBlobDrift {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      33% { transform: translate(-2vw, 3vh) rotate(12deg); }
+      66% { transform: translate(3vw, -2vh) rotate(-8deg); }
     }
     @media (prefers-reduced-motion: reduce) {
       .hero__bg-shape { animation: none; }
@@ -349,6 +452,7 @@
     .hero__drop:nth-child(3) {
       width: 28px; height: 28px;
       background: var(--text-primary);
+      opacity: 0.35;
       bottom: 48px; right: 8px;
       animation-delay: 1s;
     }
@@ -378,8 +482,8 @@
     .scroll-hint__arrow {
       width: 24px;
       height: 24px;
-      border-right: 2px solid var(--accent-yellow);
-      border-bottom: 2px solid var(--accent-yellow);
+      border-right: 2px solid var(--accent-red);
+      border-bottom: 2px solid var(--accent-red);
       transform: rotate(45deg);
       animation: scrollBounce 2s ease-in-out infinite;
     }
@@ -392,7 +496,7 @@
     }
 
     .section {
-      padding: 5rem 1.5rem;
+      padding: clamp(3.5rem, 8vw, 6rem) clamp(1.25rem, 4vw, 2.5rem);
       position: relative;
     }
     .section--alt { background: var(--bg-secondary); }
@@ -413,7 +517,7 @@
       font-weight: 700;
       font-style: italic;
       font-size: clamp(1.25rem, 3vw, 1.75rem);
-      color: var(--accent-yellow);
+      color: var(--accent-red);
       margin: 0;
     }
 
@@ -447,7 +551,7 @@
       font-size: 1.2rem;
       line-height: 1.65;
     }
-    .about-lede strong { font-weight: 600; color: var(--accent-yellow); }
+    .about-lede strong { font-weight: 600; color: var(--text-primary); }
 
     .stats {
       display: flex;
@@ -463,7 +567,7 @@
       font-family: var(--font-display);
       font-size: 3.5rem;
       line-height: 1;
-      color: var(--accent-yellow);
+      color: var(--accent-red);
       letter-spacing: 0.05em;
     }
     .stat__label {
@@ -483,34 +587,94 @@
       margin-right: auto;
     }
 
+    #globe-section.section {
+      padding-left: 0;
+      padding-right: 0;
+      padding-top: 0;
+      padding-bottom: 3rem;
+    }
     #globe-section {
-      min-height: 100vh;
-      min-height: 100dvh;
-      padding: 0;
-      background: #050508;
-      display: flex;
-      flex-direction: column;
+      background: var(--bg-primary);
       position: relative;
     }
     .globe-intro {
-      padding: 4rem 1.5rem 1rem;
+      padding: 3rem 1.5rem 2rem;
       max-width: 1200px;
       margin: 0 auto;
+      position: relative;
       z-index: 2;
-      flex-shrink: 0;
+    }
+    /* Sfondo unico: globo 1:1 senza stretch (dimensioni = buffer WebGL), cornice circolare */
+    .globe-stage {
+      position: relative;
+      width: 100%;
+      min-height: min(92vh, 1000px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 130% 100% at 32% 45%, #1a2842 0%, #0d1525 42%, #05070c 100%);
+    }
+    @media (min-width: 900px) {
+      .globe-stage {
+        display: block;
+        min-height: min(86vh, 940px);
+      }
+    }
+    .globe-stage__canvas-layer {
+      position: relative;
+      z-index: 0;
+      flex: 1 1 56vh;
+      min-height: min(58vh, 600px);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 1.5rem 0 1.5rem clamp(0.75rem, 2vw, 1.75rem);
+      box-sizing: border-box;
+    }
+    @media (min-width: 900px) {
+      .globe-stage__canvas-layer {
+        position: absolute;
+        inset: 0;
+        flex: none;
+        min-height: 0;
+        padding: 1.75rem 1.25rem 1.75rem clamp(1.25rem, 3vw, 2.25rem);
+      }
     }
     .globe-wrap {
       position: relative;
-      flex: 1 1 auto;
-      width: 100%;
-      min-height: min(70vh, 800px);
+      box-sizing: border-box;
+      width: min(74vmin, 64vh, 600px);
+      max-width: calc(100% - 0.75rem);
+      aspect-ratio: 1 / 1;
+      height: auto;
+      flex-shrink: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #060910;
+      box-shadow:
+        inset 0 0 50px rgba(0, 0, 0, 0.4),
+        0 16px 48px rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    @media (min-width: 900px) {
+      .globe-wrap {
+        width: min(64vh, 600px, calc(100vw - 480px));
+        max-width: min(600px, calc(100% - 420px));
+      }
     }
     #globe-canvas {
       display: block;
-      width: 100%;
-      height: 100%;
+      margin: 0;
+      padding: 0;
+      vertical-align: top;
       cursor: grab;
       touch-action: none;
+      image-rendering: auto;
     }
     #globe-canvas:active { cursor: grabbing; }
 
@@ -521,10 +685,10 @@
       opacity: 0;
       transition: opacity 0.2s ease;
       max-width: 200px;
-      background: var(--bg-secondary);
+      background: var(--bg-primary);
       border: 1px solid var(--stroke);
       padding: 0.75rem;
-      box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.12);
       transform: translate(12px, 12px);
     }
     .globe-tooltip.is-visible { opacity: 1; }
@@ -535,7 +699,7 @@
       border: 1px solid var(--stroke);
       object-fit: cover;
       display: block;
-      background: var(--bg-primary);
+      background: var(--bg-secondary);
     }
     .globe-tooltip__title {
       font-family: var(--font-display);
@@ -546,47 +710,149 @@
     .globe-tooltip__cta {
       font-size: 0.8rem;
       letter-spacing: 0.15em;
-      color: var(--accent-yellow);
+      color: var(--accent-red);
     }
 
     .globe-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.55);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      z-index: 2000;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.4s ease;
-    }
-    .globe-backdrop.is-open {
-      opacity: 1;
-      pointer-events: auto;
+      display: none;
     }
 
-    .mural-drawer {
-      position: fixed;
-      top: 0;
-      right: 0;
-      width: min(100%, 480px);
-      height: 100vh;
-      height: 100dvh;
-      background: var(--bg-primary);
-      border-left: 1px solid var(--stroke);
-      z-index: 2001;
+    .globe-stage__panel {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 100%;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      margin: 0;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      border-radius: 22px 22px 0 0;
+      box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.15);
+      max-height: 42vh;
+      overflow: hidden;
+    }
+    @media (min-width: 900px) {
+      .globe-stage__panel {
+        position: absolute;
+        top: 1.25rem;
+        right: 1.25rem;
+        bottom: 1.25rem;
+        left: auto;
+        width: min(400px, 36vw);
+        max-width: 400px;
+        max-height: none;
+        height: auto;
+        border-radius: 22px;
+        box-shadow: 0 20px 56px rgba(0, 0, 0, 0.22);
+        flex-shrink: 1;
+      }
+    }
+    .globe-stage__panel-scroll {
+      flex: 1 1 auto;
+      min-height: 0;
       overflow-y: auto;
-      box-shadow: -20px 0 60px rgba(0,0,0,0.4);
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+    .globe-stage__panel-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .globe-stage__panel-scroll::-webkit-scrollbar-thumb {
+      background: rgba(0, 0, 0, 0.15);
+      border-radius: 3px;
+    }
+    .mural-scroll-hint {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem 0.85rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      border-top: 1px solid var(--stroke);
+      background: rgba(255, 255, 255, 0.97);
+      flex-shrink: 0;
+    }
+    .mural-scroll-hint.is-visible {
+      display: flex;
+    }
+    .mural-scroll-hint__icon {
+      display: inline-block;
+      animation: muralScrollBounce 1.4s ease-in-out infinite;
+      color: var(--accent-red);
+      font-size: 1rem;
+    }
+    @keyframes muralScrollBounce {
+      0%, 100% { transform: translateY(0); opacity: 0.7; }
+      50% { transform: translateY(4px); opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mural-scroll-hint__icon { animation: none; }
+    }
+    .mural-panel-empty {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 2rem 1.75rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      line-height: 1.55;
+      max-width: 28ch;
+      margin: 0 auto;
+    }
+    .mural-panel-empty::before {
+      content: "";
+      display: block;
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      border: 3px dashed rgba(196, 30, 58, 0.25);
+      animation: muralHintPulse 3s ease-in-out infinite;
+    }
+    @keyframes muralHintPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.05); opacity: 0.7; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mural-panel-empty::before { animation: none; }
+    }
+    .mural-panel-empty.is-hidden {
+      display: none;
+    }
+    .mural-panel-empty__title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin: 0 0 0.75rem;
     }
     .mural-drawer__inner {
-      padding: 2rem 1.75rem 3rem;
+      padding: 2rem 1.75rem 2.5rem;
       position: relative;
+    }
+    .mural-panel-content.is-hidden {
+      display: none;
+    }
+    .mural-drawer {
+      min-height: 0;
     }
     .mural-drawer__close {
       position: absolute;
       top: 1rem;
       right: 1rem;
-      background: none;
+      background: var(--bg-primary);
       border: 1px solid var(--stroke);
       color: var(--text-primary);
       width: 44px;
@@ -594,12 +860,13 @@
       font-size: 1.5rem;
       cursor: pointer;
       line-height: 1;
-      transition: border-color 0.2s, color 0.2s;
+      border-radius: 50%;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
     }
     .mural-drawer__close:hover,
     .mural-drawer__close:focus-visible {
-      border-color: var(--accent-yellow);
-      color: var(--accent-yellow);
+      border-color: var(--accent-red);
+      color: var(--accent-red);
     }
     .mural-drawer__city {
       font-family: var(--font-display);
@@ -620,16 +887,22 @@
       font-weight: 700;
       font-style: italic;
       font-size: 1.5rem;
-      color: var(--accent-yellow);
+      color: var(--accent-red);
       margin: 0 0 1rem;
     }
     .mural-drawer__hero {
-      height: 400px;
+      height: min(240px, 40vw);
       width: 100%;
       border: 1px solid var(--stroke);
       margin-bottom: 1.25rem;
       overflow: hidden;
       padding: 0;
+      border-radius: 12px;
+    }
+    @media (min-width: 900px) {
+      .mural-drawer__hero {
+        height: 220px;
+      }
     }
     .mural-drawer__hero-img {
       width: 100%;
@@ -665,17 +938,18 @@
       font-family: var(--font-display);
       letter-spacing: 0.12em;
       padding: 0.85rem 1.5rem;
-      border: 2px solid var(--accent-yellow);
-      color: var(--accent-yellow);
+      border: 2px solid var(--accent-red);
+      color: var(--accent-red);
       background: transparent;
       cursor: pointer;
       font-size: 1rem;
+      border-radius: 999px;
       transition: background 0.25s, color 0.25s;
     }
     .btn-back:hover,
     .btn-back:focus-visible {
-      background: var(--accent-yellow);
-      color: var(--bg-primary);
+      background: var(--accent-red);
+      color: #fff;
     }
 
     .festival-values {
@@ -757,7 +1031,7 @@
         height: 12px;
         background: var(--accent-red);
         margin-left: -7px;
-        border: 2px solid var(--bg-secondary);
+        border: 2px solid var(--bg-primary);
       }
     }
     .timeline-item__year {
@@ -774,8 +1048,8 @@
 
     .maua-grid-bg {
       background-image:
-        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+        linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px);
       background-size: 24px 24px;
     }
     .maua-stats {
@@ -814,7 +1088,7 @@
     .btn-maua:hover,
     .btn-maua:focus-visible {
       background: var(--accent-yellow);
-      color: var(--bg-primary);
+      color: var(--text-primary);
       border-color: var(--accent-yellow);
     }
 
@@ -839,7 +1113,7 @@
     }
     .artist-card:hover,
     .artist-card:focus-within {
-      background: #1a1a1a;
+      background: #f0f0f0;
       border-left-width: 4px;
       padding-left: calc(1.5rem - 3px);
     }
@@ -938,10 +1212,11 @@
       padding: 0.9rem 2rem;
       background: var(--accent-red);
       border: none;
-      color: var(--text-primary);
+      color: #fff;
       cursor: pointer;
       font-size: 1rem;
-      transition: filter 0.2s;
+      border-radius: 999px;
+      transition: filter 0.2s, transform 0.15s;
     }
     .form-submit:hover,
     .form-submit:focus-visible {
@@ -956,16 +1231,18 @@
     .form-feedback.is-visible { display: block; }
 
     .site-footer {
-      background: #000;
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--stroke);
       padding: 3rem 1.5rem;
       position: relative;
+      color: var(--text-primary);
     }
     .site-footer::after {
       content: "";
       position: absolute;
       inset: 0;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='fn'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23fn)' opacity='0.5'/%3E%3C/svg%3E");
-      opacity: 0.04;
+      opacity: 0.035;
       pointer-events: none;
     }
     .footer-inner {
@@ -1012,6 +1289,14 @@
   </style>
 </head>
 <body>
+  <div class="floating-orbs" aria-hidden="true">
+    <span class="floating-orbs__shape floating-orbs__shape--blob"></span>
+    <span class="floating-orbs__shape floating-orbs__shape--blob"></span>
+    <span class="floating-orbs__shape floating-orbs__shape--blob"></span>
+    <span class="floating-orbs__shape floating-orbs__shape--ring"></span>
+    <span class="floating-orbs__shape floating-orbs__shape--donut"></span>
+    <span class="floating-orbs__shape floating-orbs__shape--sm"></span>
+  </div>
   <a class="skip-link" href="#main">Vai al contenuto</a>
 
   <header class="site-header" id="site-header">
@@ -1045,6 +1330,7 @@
     <section class="hero" id="hero" aria-label="Introduzione">
       <div class="hero__bg-shape hero__bg-shape--1" aria-hidden="true"></div>
       <div class="hero__bg-shape hero__bg-shape--2" aria-hidden="true"></div>
+      <div class="hero__bg-shape hero__bg-shape--3" aria-hidden="true"></div>
       <div class="hero__content">
         <h1 class="hero__title">OSA</h1>
         <div class="hero__bar" aria-hidden="true"></div>
@@ -1094,8 +1380,37 @@
         <h2 class="section-head__title reveal" id="globe-heading">Murales nel mondo</h2>
         <p class="section-head__script reveal">Ogni muro racconta una storia</p>
       </div>
-      <div class="globe-wrap">
-        <canvas id="globe-canvas" aria-label="Globo interattivo con sedi dei murales OSA"></canvas>
+      <div class="globe-stage">
+        <div class="globe-stage__canvas-layer">
+          <div class="globe-wrap" id="globe-wrap">
+            <canvas id="globe-canvas" aria-label="Globo interattivo con sedi dei murales OSA"></canvas>
+          </div>
+        </div>
+        <aside class="globe-stage__panel mural-drawer" id="mural-drawer" aria-labelledby="mural-empty-heading">
+          <div class="globe-stage__panel-scroll" id="mural-panel-scroll">
+            <div id="mural-panel-empty" class="mural-panel-empty">
+              <h3 class="mural-panel-empty__title" id="mural-empty-heading">Scegli un murale</h3>
+              <p>Ruota il globo e clicca un punto giallo: i dettagli compaiono in questo pannello.</p>
+            </div>
+            <div id="mural-panel-content" class="mural-panel-content mural-drawer__inner is-hidden" aria-hidden="true">
+              <button type="button" class="mural-drawer__close" id="drawer-close" aria-label="Chiudi dettaglio murale">&times;</button>
+              <p class="mural-drawer__city" id="drawer-city"></p>
+              <p class="mural-drawer__country" id="drawer-country"></p>
+              <p class="mural-drawer__title" id="drawer-mural-title"></p>
+              <div class="mural-drawer__hero" id="drawer-hero">
+                <img class="mural-drawer__hero-img" id="drawer-hero-img" src="" alt="" width="800" height="600" loading="lazy" decoding="async">
+              </div>
+              <p class="mural-drawer__meta" id="drawer-meta"></p>
+              <p class="mural-drawer__desc" id="drawer-desc"></p>
+              <div class="mural-tags" id="drawer-tags"></div>
+              <button type="button" class="btn-back" id="drawer-back">Torna al globo</button>
+            </div>
+          </div>
+          <div class="mural-scroll-hint" id="mural-scroll-hint" aria-hidden="true">
+            <span>Scorri per vedere di più</span>
+            <span class="mural-scroll-hint__icon" aria-hidden="true">↓</span>
+          </div>
+        </aside>
       </div>
       <noscript>
         <div class="noscript-globe">
@@ -1115,23 +1430,6 @@
       <p class="globe-tooltip__title" id="tooltip-title"></p>
       <span class="globe-tooltip__cta">Scopri →</span>
     </div>
-    <div class="globe-backdrop" id="globe-backdrop"></div>
-    <aside class="mural-drawer" id="mural-drawer" aria-hidden="true" aria-labelledby="drawer-city">
-      <div class="mural-drawer__inner">
-        <button type="button" class="mural-drawer__close" id="drawer-close" aria-label="Chiudi pannello">&times;</button>
-        <p class="mural-drawer__city" id="drawer-city"></p>
-        <p class="mural-drawer__country" id="drawer-country"></p>
-        <p class="mural-drawer__title" id="drawer-mural-title"></p>
-        <div class="mural-drawer__hero" id="drawer-hero">
-          <img class="mural-drawer__hero-img" id="drawer-hero-img" src="" alt="" width="800" height="600" loading="lazy" decoding="async">
-        </div>
-        <p class="mural-drawer__meta" id="drawer-meta"></p>
-        <p class="mural-drawer__desc" id="drawer-desc"></p>
-        <div class="mural-tags" id="drawer-tags"></div>
-        <button type="button" class="btn-back" id="drawer-back">Torna al globo</button>
-      </div>
-    </aside>
-
     <section class="section" id="festival">
       <div class="section-head reveal">
         <h2 class="section-head__title">Il festival</h2>
@@ -1511,17 +1809,18 @@
 
   var section = document.getElementById("globe-section");
   var wrap = canvas.parentElement;
-  var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+  var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   if (THREE.sRGBEncoding !== undefined) {
     renderer.outputEncoding = THREE.sRGBEncoding;
   }
   if (THREE.ACESFilmicToneMapping !== undefined) {
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
+    renderer.toneMappingExposure = 1.02;
   }
   var scene = new THREE.Scene();
-  var camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+  scene.background = new THREE.Color(0x060910);
+  var camera = new THREE.PerspectiveCamera(48, 1, 0.1, 100);
   camera.position.set(0, 0, 5);
 
   var ambient = new THREE.AmbientLight(0xffffff, 0.35);
@@ -1534,7 +1833,7 @@
   scene.add(globeGroup);
 
   var radius = 2;
-  var sphereGeo = new THREE.SphereGeometry(radius, 64, 64);
+  var sphereGeo = new THREE.SphereGeometry(radius, 96, 96);
   /* Materiale Terra: texture diffuse + normal (esempi ufficiali three.js via CDN) */
   var EARTH_MAP = "https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg";
   var EARTH_NORMAL = "https://threejs.org/examples/textures/planets/earth_normal_2048.jpg";
@@ -1631,31 +1930,53 @@
   var tooltip = document.getElementById("globe-tooltip");
   var tooltipImg = document.getElementById("tooltip-img");
   var tooltipTitle = document.getElementById("tooltip-title");
-  var backdrop = document.getElementById("globe-backdrop");
+  var panelEmpty = document.getElementById("mural-panel-empty");
+  var panelContent = document.getElementById("mural-panel-content");
+  var panelScrollEl = document.getElementById("mural-panel-scroll");
+  var scrollHint = document.getElementById("mural-scroll-hint");
   var drawer = document.getElementById("mural-drawer");
   var drawerClose = document.getElementById("drawer-close");
   var drawerBack = document.getElementById("drawer-back");
 
+  function updateMuralScrollHint() {
+    if (!panelScrollEl || !scrollHint || !drawer) return;
+    var el = panelScrollEl;
+    var scrollable = el.scrollHeight > el.clientHeight + 6;
+    scrollHint.classList.toggle("is-visible", scrollable);
+    scrollHint.setAttribute("aria-hidden", scrollable ? "false" : "true");
+    drawer.classList.toggle("is-scrollable", scrollable);
+    var atEnd = el.scrollTop + el.clientHeight >= el.scrollHeight - 10;
+    drawer.classList.toggle("is-scrolled-end", !scrollable || atEnd);
+  }
+
   function resizeRenderer() {
-    var w = wrap.clientWidth || window.innerWidth;
-    var introEl = document.querySelector(".globe-intro");
-    var introH = introEl ? introEl.offsetHeight : 200;
-    var h = 320;
-    if (section) {
-      h = Math.max(section.getBoundingClientRect().height - introH, 320);
-    } else {
-      h = Math.max(window.innerHeight * 0.55, 320);
+    var rect = wrap.getBoundingClientRect();
+    var side = Math.floor(Math.min(rect.width, rect.height));
+    if (side < 2) {
+      side = 320;
     }
-    wrap.style.height = h + "px";
-    camera.aspect = w / h;
+    side = Math.max(side, 200);
+    camera.aspect = 1;
     camera.updateProjectionMatrix();
-    renderer.setSize(w, h, false);
+    /* updateStyle true: CSS px = buffer → niente stretch ai bordi */
+    renderer.setSize(side, side, true);
+    if (typeof requestAnimationFrame === "function") {
+      requestAnimationFrame(updateMuralScrollHint);
+    }
   }
   resizeRenderer();
+  requestAnimationFrame(function () {
+    requestAnimationFrame(resizeRenderer);
+  });
   window.addEventListener("resize", resizeRenderer);
-
-  if (typeof gsap !== "undefined" && drawer) {
-    gsap.set(drawer, { x: "100%" });
+  if (typeof ResizeObserver !== "undefined") {
+    var globeRo = new ResizeObserver(function () {
+      resizeRenderer();
+    });
+    globeRo.observe(wrap);
+  }
+  if (panelScrollEl) {
+    panelScrollEl.addEventListener("scroll", updateMuralScrollHint, { passive: true });
   }
 
   function getMuralById(id) {
@@ -1695,6 +2016,9 @@
     document.getElementById("drawer-mural-title").textContent = m.title;
     var heroImg = document.getElementById("drawer-hero-img");
     if (heroImg && m.previewUrl) {
+      heroImg.onload = function () {
+        updateMuralScrollHint();
+      };
       heroImg.src = m.previewUrl;
       heroImg.alt = "Murale «" + m.title + "» — " + m.city;
     }
@@ -1707,43 +2031,33 @@
       s.textContent = "[" + t + "]";
       tags.appendChild(s);
     });
-    drawer.setAttribute("aria-hidden", "false");
-    drawer.dataset.openMural = m.id;
+    if (drawer) drawer.dataset.openMural = m.id;
   }
 
   function openDrawer(m) {
     fillDrawer(m);
-    backdrop.classList.add("is-open");
-    if (typeof gsap !== "undefined") {
-      gsap.to(drawer, { x: "0%", duration: 0.55, ease: "power3.out" });
-    } else {
-      drawer.style.transform = "translateX(0)";
+    if (panelEmpty) panelEmpty.classList.add("is-hidden");
+    if (panelContent) {
+      panelContent.classList.remove("is-hidden");
+      panelContent.setAttribute("aria-hidden", "false");
     }
-    document.body.style.overflow = "hidden";
+    if (typeof gsap !== "undefined" && panelContent) {
+      gsap.fromTo(panelContent, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" });
+    }
+    setTimeout(updateMuralScrollHint, 50);
+    setTimeout(updateMuralScrollHint, 400);
   }
 
   function closeDrawer() {
-    if (typeof gsap !== "undefined") {
-      gsap.to(drawer, {
-        x: "100%",
-        duration: 0.45,
-        ease: "power3.in",
-        onComplete: function () {
-          backdrop.classList.remove("is-open");
-          drawer.setAttribute("aria-hidden", "true");
-          document.body.style.overflow = "";
-          selectedId = null;
-          resumeGlobe();
-        }
-      });
-    } else {
-      drawer.style.transform = "translateX(100%)";
-      backdrop.classList.remove("is-open");
-      drawer.setAttribute("aria-hidden", "true");
-      document.body.style.overflow = "";
-      selectedId = null;
-      resumeGlobe();
+    if (panelEmpty) panelEmpty.classList.remove("is-hidden");
+    if (panelContent) {
+      panelContent.classList.add("is-hidden");
+      panelContent.setAttribute("aria-hidden", "true");
     }
+    if (drawer) delete drawer.dataset.openMural;
+    selectedId = null;
+    resumeGlobe();
+    setTimeout(updateMuralScrollHint, 50);
   }
 
   function resumeGlobe() {
@@ -1753,7 +2067,7 @@
         x: cameraRest.x,
         y: cameraRest.y,
         z: cameraRest.z,
-        duration: 1.2,
+        duration: 0.55,
         ease: "power2.inOut"
       });
     } else {
@@ -1764,14 +2078,15 @@
   function zoomToMural(m, onComplete) {
     var target = latLngToVector3(m.lat, m.lng, radius);
     var dir = target.clone().normalize();
-    var endPos = dir.multiplyScalar(3.1);
+    /* Quasi nessuno zoom: distanza ~5 (default camera), solo leggerissimo avvicinamento */
+    var endPos = dir.multiplyScalar(4.985);
     autoRotateSpeed = 0;
     if (typeof gsap !== "undefined") {
       gsap.to(camera.position, {
         x: endPos.x,
         y: endPos.y,
         z: endPos.z,
-        duration: 1.4,
+        duration: 0.55,
         ease: "power2.inOut",
         onComplete: onComplete
       });
@@ -1888,10 +2203,9 @@
 
   if (drawerClose) drawerClose.addEventListener("click", closeDrawer);
   if (drawerBack) drawerBack.addEventListener("click", closeDrawer);
-  if (backdrop) backdrop.addEventListener("click", closeDrawer);
 
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && backdrop && backdrop.classList.contains("is-open")) {
+    if (e.key === "Escape" && panelContent && !panelContent.classList.contains("is-hidden")) {
       closeDrawer();
     }
   });
